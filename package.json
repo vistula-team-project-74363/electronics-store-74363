@@ -1,0 +1,19 @@
+{
+  "name": "electronics-store-74363",
+  "version": "1.0.0",
+  "description": "Tech accessories store with its own products and external supplier products from a partner REST API",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  },
+  "license": "MIT"
+}
