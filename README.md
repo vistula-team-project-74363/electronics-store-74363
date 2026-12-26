@@ -11,11 +11,11 @@ Practical Assignment – Cross-Application REST API Integration, Team Project �
 
 | | Link |
 |---|---|
-| My deployed application | **TODO_MY_APP_URL** |
-| My REST API | **TODO_MY_APP_URL**/api/products |
-| Partner's deployed application | **TODO_PARTNER_APP_URL** |
-| Partner's REST API (used by my backend) | **TODO_PARTNER_API_URL** |
-| Partner's GitHub repository | **TODO_PARTNER_REPO_URL** |
+| My deployed application | https://electronics-store-74363.onrender.com |
+| My REST API | https://electronics-store-74363.onrender.com/api/products |
+| Partner's deployed application | https://book-store-73927.onrender.com |
+| Partner's REST API (used by my backend) | https://book-store-73927.onrender.com/api/books |
+| Partner's GitHub repository | https://github.com/Victoria73927/Book-store-73927 |
 
 ## Description
 
@@ -45,9 +45,9 @@ flowchart LR
     end
 
     subgraph SB["Application B – Victoria's Book Store (73927)"]
-        B["Book Store web UI + backend<br/>REST API: /api/books"]
-        DBB[("Own PostgreSQL database<br/>table: books")]
-        B <-->|JPA / Hibernate| DBB
+        B["Web UI + Node.js/Express backend<br/>REST API: /api/books"]
+        DBB[("PostgreSQL<br/>(Supabase, separate project)<br/>table: books")]
+        B <-->|SQL via Supabase REST| DBB
     end
 
     A -->|"GET /api/books (JSON)<br/>external supplier products"| B
@@ -75,7 +75,7 @@ The list endpoint returns a JSON array of these objects with `Content-Type: appl
 
 ## REST API documentation
 
-Base URL: **TODO_MY_APP_URL**
+Base URL: https://electronics-store-74363.onrender.com
 
 | Method | Path | Description | Success |
 |---|---|---|---|
@@ -90,7 +90,7 @@ Base URL: **TODO_MY_APP_URL**
 ### GET /api/products
 
 ```bash
-curl TODO_MY_APP_URL/api/products
+curl https://electronics-store-74363.onrender.com/api/products
 ```
 
 ```json
@@ -103,7 +103,7 @@ curl TODO_MY_APP_URL/api/products
 ### GET /api/products/{id}
 
 ```bash
-curl TODO_MY_APP_URL/api/products/1
+curl https://electronics-store-74363.onrender.com/api/products/1
 ```
 
 ```json
@@ -119,7 +119,7 @@ Not found (404):
 ### POST /api/products
 
 ```bash
-curl -X POST TODO_MY_APP_URL/api/products \
+curl -X POST https://electronics-store-74363.onrender.com/api/products \
   -H "Content-Type: application/json" \
   -d '{"name":"Webcam 1080p","price":199.99,"category":"Accessories","quantity":4}'
 ```
@@ -139,7 +139,7 @@ Validation error (400):
 ### PUT /api/products/{id}
 
 ```bash
-curl -X PUT TODO_MY_APP_URL/api/products/6 \
+curl -X PUT https://electronics-store-74363.onrender.com/api/products/6 \
   -H "Content-Type: application/json" \
   -d '{"price":189.00,"quantity":10}'
 ```
@@ -153,7 +153,7 @@ Response 200:
 ### DELETE /api/products/{id}
 
 ```bash
-curl -X DELETE TODO_MY_APP_URL/api/products/6
+curl -X DELETE https://electronics-store-74363.onrender.com/api/products/6
 ```
 
 Response: `204 No Content`
@@ -168,7 +168,7 @@ Partner available:
 {
   "partner": "Victoria's Book Store (73927)",
   "available": true,
-  "source": "TODO_PARTNER_API_URL",
+  "source": "https://book-store-73927.onrender.com/api/books",
   "fetchedAt": "2026-12-24T10:06:00.000Z",
   "products": [
     { "id": 1, "name": "Clean Code", "author": "Robert C. Martin", "description": null, "price": 129.99, "category": "Programming", "quantity": 7 }
@@ -182,7 +182,7 @@ Partner unavailable (the page shows a warning and our own products keep working)
 {
   "partner": "Victoria's Book Store (73927)",
   "available": false,
-  "source": "TODO_PARTNER_API_URL",
+  "source": "https://book-store-73927.onrender.com/api/books",
   "error": "Partner API did not answer within 45 s",
   "products": []
 }
@@ -193,7 +193,7 @@ Partner unavailable (the page shows a warning and our own products keep working)
 Requirements: Node.js 18 or newer.
 
 ```bash
-git clone TODO_MY_REPO_URL
+git clone https://github.com/vistula-team-project-74363/electronics-store-74363.git
 cd electronics-store-74363
 npm install
 npm start
@@ -221,7 +221,13 @@ npm test
 
 ## Screenshots
 
-TODO: add screenshots of the deployed app showing both sections, and of the partner's app showing our products.
+**My application** – *Our products* from my own database (blue) and *External supplier products*, Victoria's books fetched through her REST API (orange):
+
+![Odeinde Electronics Store showing local and external data](electronics-store.png)
+
+**Partner's application** – Victoria's Book Store showing my electronics in its *External supplier products* section, which proves the integration works in both directions:
+
+![Macpepple Book Store showing our products as external data](book-store.png)
 
 ## Project structure
 
